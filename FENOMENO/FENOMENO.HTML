@@ -1,0 +1,366 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width,initial-scale=1" />
+<title>Huellas del Clima: El Fenómeno del Niño y sus Consecuencias</title>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;500;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg-dark1:#2b0f0b;
+    --bg-dark2:#401815;
+    --card: rgba(255,255,255,0.98);
+    --accent:#ff6b35;
+    --accent-2:#ffb86b;
+    --text-dark:#071224;
+  }
+  *{box-sizing:border-box}
+  body{
+    margin:0;
+    min-height:100vh;
+    font-family:"Poppins",system-ui,-apple-system,Segoe UI,Roboto,"Helvetica Neue",Arial;
+    background:
+      radial-gradient(1200px 500px at 10% 10%, rgba(255,160,100,0.03), transparent 10%),
+      linear-gradient(180deg,var(--bg-dark1) 0%, var(--bg-dark2) 70%);
+    color:var(--text-dark);
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    padding:28px 18px;
+    overflow:hidden;
+  }
+
+  /* ember / smoke overlay */
+  .ember{position:fixed;inset:0;z-index:0;pointer-events:none;overflow:hidden}
+  .ember::before{
+    content:"";position:absolute;inset:0;
+    background:
+      radial-gradient(700px 250px at 20% 15%, rgba(255,107,53,0.06), transparent 12%),
+      radial-gradient(900px 300px at 80% 30%, rgba(255,184,107,0.04), transparent 14%);
+    filter: blur(10px) saturate(110%);
+    animation: floaty 28s ease-in-out infinite;
+  }
+  @keyframes floaty{0%{transform:translateY(0)}50%{transform:translateY(-10px)}100%{transform:translateY(0)}}
+
+  /* main card */
+  .card{position:relative;z-index:1;width:100%;max-width:1100px;border-radius:16px;background:linear-gradient(180deg, rgba(255,255,255,0.98), rgba(250,250,250,0.94));box-shadow:0 22px 80px rgba(0,0,0,0.55);overflow:hidden;display:flex;flex-direction:column}
+  .hero{padding:32px 28px;background:linear-gradient(90deg, rgba(255,107,53,0.06), rgba(255,184,107,0.03));display:flex;flex-direction:column;align-items:center;gap:8px;text-align:center}
+  .title{font-size:clamp(20px,3.6vw,34px);font-weight:800;letter-spacing:0.6px;color:#0b1620;display:flex;align-items:center;gap:12px}
+  .icon{font-size:30px;transform:translateY(-3px);filter:drop-shadow(0 8px 18px rgba(0,0,0,0.18))}
+  .subtitle{font-size:15px;color:#2b2b2b;opacity:0.95;max-width:900px;line-height:1.35}
+
+  .content{display:flex;gap:18px;padding:18px}
+  .chat-wrap{flex:1.2;display:flex;flex-direction:column;gap:12px}
+  .chat{background:linear-gradient(180deg, rgba(255,255,255,1), rgba(250,250,250,0.98));border-radius:12px;padding:18px;min-height:440px;max-height:66vh;overflow:auto;box-shadow:inset 0 1px 0 rgba(255,255,255,0.6)}
+  .msg{display:block;margin:12px 0;max-width:86%;padding:14px 16px;border-radius:14px;line-height:1.6;box-shadow:0 10px 30px rgba(9,18,24,0.06);animation:appear .26s ease both;font-size:15px}
+  @keyframes appear{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+  .msg.user{margin-left:auto;background:linear-gradient(90deg,#ff7b52,#ff6b35);color:white;border-bottom-right-radius:6px;font-weight:600}
+  .msg.bot{margin-right:auto;background:var(--card);color:#081224;border-bottom-left-radius:6px}
+
+  .panel{width:340px;min-width:260px;background:linear-gradient(180deg, rgba(255,255,255,0.98), rgba(255,255,255,0.95));border-radius:10px;padding:14px;box-shadow:0 10px 30px rgba(0,0,0,0.06);display:flex;flex-direction:column;gap:12px}
+  .panel h4{margin:0;font-size:14px;color:#081224}
+  .quick{display:flex;flex-direction:column;gap:8px}
+  .quick button{border:0;padding:10px 12px;border-radius:8px;background:linear-gradient(90deg, rgba(255,107,53,0.08), rgba(255,184,107,0.04));cursor:pointer;text-align:left;color:#3b1f16;font-weight:700;box-shadow:0 6px 14px rgba(0,0,0,0.04)}
+  .quick button:hover{transform:translateY(-3px);transition:all .18s ease}
+
+  .input-area{display:flex;gap:10px;margin-top:10px;align-items:center}
+  .input-area input{flex:1;padding:12px 14px;border-radius:10px;border:1px solid rgba(9,25,38,0.06);background:linear-gradient(180deg, rgba(255,255,255,0.92), rgba(250,250,250,0.92));outline:none;font-size:14px}
+  .input-area button.send{background:linear-gradient(90deg,#c43b1a,#ff6b35);color:white;padding:10px 14px;border-radius:10px;border:0;cursor:pointer;font-weight:800;box-shadow:0 8px 24px rgba(196,59,26,0.18)}
+  .input-area button.send:hover{transform:translateY(-2px)}
+
+  .foot{padding:12px 18px;text-align:center;font-size:12px;color:rgba(3,19,34,0.7)}
+  @media(max-width:980px){.content{flex-direction:column}.panel{width:100%}.chat{max-height:45vh}}
+</style>
+</head>
+<body>
+  <div class="ember" aria-hidden="true"></div>
+
+  <div class="card" role="main" aria-label="Interfaz sobre Fenómeno del Niño y desastres">
+    <div class="hero">
+      <div class="title"><span class="icon">⚡</span> Huellas del Clima: <span style="color:var(--accent);margin-left:8px">El Fenómeno del Niño y sus Consecuencias</span></div>
+      <div class="subtitle">Explora cómo la naturaleza transforma nuestro entorno y aprende a prevenir los desastres.</div>
+    </div>
+
+    <div class="content">
+      <div class="chat-wrap">
+        <div class="chat" id="chat">
+          <div class="msg bot"><strong>Bienvenido.</strong> Formule su pregunta (por ejemplo: <em>¿Qué es el Fenómeno del Niño?</em>). El sistema reconocerá su intención aunque escriba con errores o palabras sueltas.</div>
+        </div>
+
+        <div class="input-area" style="padding-top:10px">
+          <input id="userInput" placeholder="Ej.: ¿Qué pasó en Piura en 2017? (puede escribir con faltas o abreviaciones)" onkeypress="if(event.key==='Enter'){sendMessage()}">
+          <button class="send" onclick="sendMessage()">ENVIAR</button>
+        </div>
+      </div>
+
+      <aside class="panel" aria-label="Preguntas rápidas y fuentes">
+        <h4>Preguntas rápidas</h4>
+        <div class="quick">
+          <button onclick="quick('¿Qué es el Fenómeno del Niño?')">¿Qué es el Fenómeno del Niño?</button>
+          <button onclick="quick('¿Qué pasó en Piura durante el Fenómeno del Niño Costero 2017?')">¿Qué pasó en Piura (2017)?</button>
+          <button onclick="quick('¿Cómo prevenir desastres durante el Fenómeno del Niño?')">Medidas de prevención</button>
+          <button onclick="quick('¿Qué debe tener una mochila de emergencia?')">Mochila de emergencia</button>
+          <button onclick="quick('¿Cómo puedo mantenerme informado ante desastres naturales?')">Cómo mantenerse informado</button>
+        </div>
+
+        <div style="height:6px"></div>
+        <h4>Fuentes y monitoreo</h4>
+        <div style="font-size:13px;color:#2b2b2b;line-height:1.4">
+          SENAMHI · IMARPE · COEN · Defensa Civil · INDECI<br>
+          Siga comunicados oficiales y participe en simulacros.
+        </div>
+      </aside>
+    </div>
+
+    <div class="foot">Diseño formal-educativo • Respuestas completas • Tolerancia avanzada a errores ortográficos</div>
+  </div>
+
+<script>
+/* -------------------
+   Normalización robusta
+   - mantiene palabras clave
+   - corrige errores comunes
+   - permite entradas cortas
+--------------------*/
+function normalize(s){
+  let t = String(s || '').toLowerCase();
+
+  // Common shorthand/typo corrections and replacements
+  const replacements = [
+    [/\bdeñ\b/g,'del'],
+    [/\bfenom\w*\b/g,'fenomeno'],
+    [/\bfenomeno\b/g,'fenomeno'],
+    [/\bn[\u00f1n]*o\b/g,'nino'],
+    [/\bnño\b/g,'nino'],
+    [/\bke\b/g,'que'],
+    [/\bk\b/g,'que'],
+    [/\bq\b/g,'que'],
+    [/\bpor q\b/g,'por que'],
+    [/[^\w\s¿?¡!]/g,' ']
+  ];
+  for(const [pat,rep] of replacements) t = t.replace(pat, rep);
+
+  // remove accents
+  t = t.normalize('NFD').replace(/[\u0300-\u036f]/g, '');
+
+  // collapse spaces
+  t = t.replace(/\s+/g,' ').trim();
+  return t;
+}
+
+/* Levenshtein distance (classic) */
+function levenshtein(a,b){
+  a = String(a||''); b = String(b||'');
+  if(a === b) return 0;
+  const al = a.length, bl = b.length;
+  if(al === 0) return bl;
+  if(bl === 0) return al;
+  const dp = Array(al+1).fill(null).map(()=>Array(bl+1).fill(0));
+  for(let i=0;i<=al;i++) dp[i][0]=i;
+  for(let j=0;j<=bl;j++) dp[0][j]=j;
+  for(let i=1;i<=al;i++){
+    for(let j=1;j<=bl;j++){
+      const cost = a[i-1] === b[j-1] ? 0 : 1;
+      dp[i][j] = Math.min(dp[i-1][j] + 1, dp[i][j-1] + 1, dp[i-1][j-1] + cost);
+    }
+  }
+  return dp[al][bl];
+}
+
+/* -------------------
+   Conjunto de preguntas-respuestas (34)
+   Respuestas formales, 2-3 párrafos.
+--------------------*/
+const kb_raw = [
+  { q: "¿Qué es el Fenómeno del Niño?", txt: `🌦️ <strong>El Fenómeno del Niño</strong> es un evento climático que se manifiesta cuando las aguas superficiales del océano Pacífico tropical presentan un calentamiento anómalo respecto a su media. Este calentamiento modifica la circulación atmosférica y los patrones de precipitación en numerosas regiones del planeta.<br><br>En el Perú, típicamente se asocia a precipitaciones extraordinarias en la costa norte y a eventuales déficits hídricos en la sierra. Instituciones científicas emiten pronósticos y alertas para apoyar la gestión del riesgo.` },
+  { q: "¿Por qué ocurre el Fenómeno del Niño?", txt: `🌊 Ocurre por variaciones en la temperatura del océano y en los vientos alisios. Cuando los vientos que soplan de este a oeste se debilitan, las aguas cálidas pueden desplazarse hacia la costa sudamericana, alterando la convección atmosférica.<br><br>Este proceso es parte de la oscilación ENSO (El Niño–Oscilación del Sur) y su intensidad y duración varían entre eventos.` },
+  { q: "¿Cada cuánto tiempo sucede el Fenómeno del Niño?", txt: `📆 La periodicidad no es fija; los eventos de El Niño aparecen con una frecuencia aproximada de 2 a 7 años. Sin embargo, la duración y la intensidad son variables y dependen de condiciones dinámicas en la atmósfera y el océano.<br><br>El estudio y monitoreo continuo permiten emitir pronósticos tempranos para planificar medidas de mitigación.` },
+  { q: "¿Qué efectos produce el Fenómeno del Niño en el clima mundial?", txt: `🌍 A escala global, El Niño modifica la distribución de lluvia y temperatura: algunas zonas experimentan lluvias intensas y otras sequías. También puede influir en la frecuencia y trayectoria de fenómenos extremos como tormentas y huracanes.<br><br>El impacto varía según la región y la intensidad del evento; por ello, los sistemas de predicción climática resultan cruciales para la gestión anticipada.` },
+  { q: "¿Cómo afecta el Fenómeno del Niño al Perú?", txt: `🇵🇪 En el Perú, los efectos más comunes son lluvias intensas e inundaciones en la costa norte, desbordes de ríos y huaicos en áreas montañosas y, en otras regiones, episodios de sequía que afectan la agricultura y el abastecimiento hídrico.<br><br>Además de los efectos directos en infraestructuras y cultivos, se incrementan los riesgos sanitarios y socioeconómicos, por lo que la planificación preventiva es esencial.` },
+  { q: "¿Qué regiones del Perú son más afectadas por el Fenómeno del Niño?", txt: `📍 Las regiones de la costa norte (Piura, Tumbes, Lambayeque, La Libertad, Áncash) suelen sufrir inundaciones y aniegos. En la sierra y selva alta pueden producirse sequías o pérdidas de pastos que afectan la ganadería.<br><br>La vulnerabilidad específica depende de la topografía, el uso del suelo y las medidas de gestión implementadas localmente.` },
+  { q: "¿Cuál fue el Fenómeno del Niño más fuerte registrado en el Perú?", txt: `📜 Entre los eventos más severos se registran los episodios de 1982-1983 y 1997-1998 a nivel global; en Perú, eventos recientes como el Fenómeno del Niño Costero de 2017 mostraron impactos intensos en infraestructura y población.<br><br>Estos episodios han impulsado inversiones en obras de mitigación y programas de reconstrucción con criterios de reducción del riesgo.` },
+  { q: "¿Qué consecuencias sociales genera el Fenómeno del Niño?", txt: `👥 Desde el punto de vista social, el fenómeno puede provocar pérdidas de vivienda, desplazamientos, cierre de escuelas y afectación de servicios básicos, incrementando la vulnerabilidad de grupos sociales ya en situación de riesgo.<br><br>La atención humanitaria, el apoyo psicosocial y programas de restablecimiento de servicios son componentes esenciales en la respuesta.` },
+  { q: "¿Qué consecuencias económicas deja el Fenómeno del Niño?", txt: `💸 El impacto económico incluye pérdidas en agricultura y pesca, daños a infraestructura vial y servicios, y costos elevados de recuperación. Sectores productivos locales pueden sufrir disminución de ingresos y empleo.<br><br>Instrumentos financieros, como seguros agrícolas y fondos de contingencia, ayudan a mitigar las pérdidas para productores y gobiernos.` },
+  { q: "¿Cómo se diferencia el Fenómeno del Niño del Fenómeno de La Niña?", txt: `🌡️ La diferencia principal radica en la anomalía térmica del Pacífico: El Niño corresponde a un calentamiento anómalo, La Niña a un enfriamiento. Sus efectos climáticos suelen ser opuestos: por ejemplo, El Niño se asocia con lluvias intensas en la costa peruana, mientras que La Niña puede traer condiciones más secas o frías en distintas regiones.<br><br>Ambos forman parte del ciclo ENSO y requieren seguimiento específico.` },
+  { q: "¿Cómo se puede prevenir o reducir el impacto del Fenómeno del Niño?", txt: `🛡️ La prevención combina medidas estructurales (defensas ribereñas, drenajes, obras de control) y no estructurales (ordenamiento territorial, sistemas de alerta, educación y simulacros).<br><br>La coordinación entre instituciones, la inversión en infraestructura y la preparación comunitaria fortalecen la resiliencia frente a eventos extremos.` },
+  { q: "¿Qué papel cumple el SENAMHI frente al Fenómeno del Niño?", txt: `📡 SENAMHI monitorea variables meteorológicas y climaticas, realiza pronósticos y emite alertas técnicas. Su información es fundamental para orientar medidas de gestión del riesgo por parte de autoridades y comunidades.<br><br>La divulgación clara y oportuna de sus reportes permite tomar decisiones preventivas oportunas.` },
+  { q: "¿Qué medidas toma el gobierno peruano ante el Fenómeno del Niño?", txt: `🏛️ El gobierno implementa acciones de preparación (alertas y planes de contingencia), respuesta (ayuda humanitaria y coordinación interinstitucional) y reconstrucción con cambios (mejoras para reducir riesgos futuros).<br><br>Los programas incluyen inversión en obras, asistencia técnica y apoyo a la recuperación productiva y social.` },
+  { q: "¿Cómo afecta el Fenómeno del Niño a la pesca y la agricultura?", txt: `🐟🌾 El calentamiento superficial puede desplazar cardúmenes, reduciendo capturas en zonas tradicionales; en agricultura, las lluvias excesivas o las sequías afectan cultivos y rendimientos.<br><br>La adaptación incluye monitoreo pesquero, diversificación productiva, seguros agrícolas y asistencia técnica para productores.` },
+
+  /* Otros 20 preguntas sobre desastres y prevención */
+  { q: "¿Qué es un huaico y por qué ocurre en el Perú?", txt: `🌧️ Un huaico es un flujo de lodo, rocas y agua que desciende por quebradas tras lluvias intensas o desestabilización de laderas. En el Perú la combinación de topografía abrupta y pérdida de cobertura vegetal aumenta su ocurrencia.<br><br>La prevención integra reforestación, obras de contención, mantenimiento de cauces y políticas de uso del suelo que eviten asentamientos en zonas de riesgo.` },
+  { q: "¿Qué se debe hacer antes, durante y después de un huaico?", txt: `🔔 Antes: identificar rutas de evacuación y mantenga despejados canales; durante: evacuar a zonas altas y no acercarse al cauce; después: no regresar hasta que las autoridades lo indiquen y colaborar en labores seguras de limpieza.<br><br>La coordinación comunitaria y el acceso a información oficial son fundamentales en cada fase.` },
+  { q: "¿Qué es un terremoto y por qué ocurren tantos en el Perú?", txt: `🛰️ Un terremoto es la liberación repentina de energía en la corteza terrestre, asociada a movimientos de placas tectónicas. El Perú está sobre un borde convergente (Placa de Nazca y Placa Sudamericana), lo que explica su notable sismicidad.<br><br>La planificación urbana y las normas de construcción antisísmica reducen la exposición al riesgo.` },
+  { q: "¿Qué medidas de prevención existen ante un sismo o terremoto?", txt: `🏠 Prevención: cumplimiento de normas de construcción, evaluación técnica de edificaciones, realización de simulacros y preparación familiar. Durante un sismo: protegerse bajo un soporte firme, alejarse de ventanas y evacuar si las autoridades lo indican.<br><br>La educación permanente y la preparación institucional disminuyen el número de víctimas y daños.` },
+  { q: "¿Qué es una sequía y cómo afecta al medio ambiente?", txt: `☀️ La sequía es un período prolongado de déficit de precipitaciones que reduce la disponibilidad de agua, afecta ecosistemas, cultivos y ganadería. Provoca estrés hídrico y puede llevar a la degradación del suelo.<br><br>La gestión integrada del recurso hídrico y prácticas de conservación son medidas prioritarias para mitigar sus efectos.` },
+  { q: "¿Qué relación existe entre el cambio climático y los desastres naturales?", txt: `🌍 El cambio climático altera las condiciones de base del sistema climático (temperatura, humedad y circulación atmosférica), lo que puede aumentar la frecuencia o intensidad de eventos extremos. No todos los desastres son causados por el cambio climático, pero éste puede exacerbar impactos locales.<br><br>Integrar adaptación climática en la planificación del riesgo es esencial.` },
+  { q: "¿Qué organismos del Estado se encargan de la gestión de desastres?", txt: `🏛️ En el Perú participan COEN, INDECI, Defensa Civil, SENAMHI, IMARPE, gobiernos regionales y locales. Cada organismo tiene roles específicos en monitoreo, alerta, respuesta y recuperación.<br><br>La coordinación entre instancias y la comunicación con la ciudadanía son pilares para una gestión efectiva.` },
+  { q: "¿Qué es el INDECI y cuál es su función?", txt: `📌 INDECI (Instituto Nacional de Defensa Civil) coordina acciones de prevención, respuesta y recuperación ante desastres, promoviendo la preparación local y brindando asistencia técnica. Participa en simulacros, capacitación y coordinación de respuesta humanitaria.<br><br>Su rol es articular esfuerzos entre entidades y comunidades.` },
+  { q: "¿Cómo afecta el cambio climático a las lluvias y temperaturas del Perú?", txt: `☁️ El cambio climático impacta la distribución de lluvias y temperaturas, pudiendo intensificar eventos extremos y modificar la estacionalidad. Esto genera retos para la planificación hídrica y la producción agrícola.<br><br>Políticas de adaptación a nivel regional y manejo integrado de cuencas son medidas prioritarias.` },
+  { q: "¿Qué papel cumple la educación ambiental en la prevención de desastres?", txt: `📚 La educación ambiental fomenta conciencia sobre riesgos y prácticas preventivas, promueve la reforestación, el manejo de cuencas y la preparación comunitaria. Programas escolares y comunitarios fortalecen la cultura de prevención.<br><br>Formar ciudadanos informados reduce la vulnerabilidad colectiva.` },
+  { q: "¿Por qué son importantes los simulacros nacionales de emergencia?", txt: `🛟 Los simulacros permiten evaluar la capacidad de respuesta institucional y comunitaria, identificar fallas en protocolos y fortalecer la coordinación. Practicar procedimientos reduce tiempos de reacción y mejora la seguridad de la población.<br><br>Su realización periódica es parte de una gestión integral del riesgo.` },
+  { q: "¿Qué es la gestión del riesgo de desastres?", txt: `🔍 La gestión del riesgo comprende medidas para reducir la vulnerabilidad y aumentar la capacidad de respuesta ante amenazas: prevención, mitigación, preparación, respuesta y recuperación.<br><br>Se basa en conocimiento técnico, planificación territorial y participación ciudadana.` },
+  { q: "¿Cómo se puede preparar una comunidad frente a un desastre natural?", txt: `🏘️ Preparación comunitaria implica contar con planes locales, rutas de evacuación, brigadas formadas, simulacros, comunicación efectiva y acceso a recursos básicos. La participación activa de la comunidad y su coordinación con autoridades son esenciales.<br><br>La planificación participativa fortalece la resiliencia.` },
+  { q: "¿Qué consecuencias dejan las inundaciones en las zonas urbanas?", txt: `🏙️ Las inundaciones causan daños a infraestructura, interrupción de servicios, contaminación de fuentes de agua y pérdidas económicas. Además, incrementan riesgos sanitarios y desplazamientos poblacionales.<br><br>Soluciones integradas combinan infraestructura de drenaje, ordenamiento urbano y medidas no estructurales como educación y alerta temprana.` },
+  { q: "¿Qué son los deslizamientos de tierra y por qué ocurren?", txt: `⛰️ Los deslizamientos son movimientos de masa en pendientes inestables, desencadenados por lluvias intensas, sismos o cambios en el uso del suelo. La pérdida de cobertura vegetal y la sobrecarga de laderas aumentan el riesgo.<br><br>Medidas de control incluyen estabilización, reforestación y regulación del uso del suelo.` },
+  { q: "¿Cómo afectan los desastres naturales a la salud pública?", txt: `🩺 Los desastres incrementan lesiones, muertes y riesgo de enfermedades transmitidas por agua o vectores, además de interrumpir servicios sanitarios. La respuesta sanitaria requiere atención de urgencia, vigilancia epidemiológica y campañas de prevención.<br><br>Fortalecer sistemas de salud y planificación son acciones de mitigación clave.` },
+  { q: "¿Qué acciones puede tomar un estudiante para ayudar en la prevención?", txt: `🎒 Los estudiantes pueden participar en programas escolares, campañas comunitarias, simulacros y difusión de buenas prácticas. La educación temprana y el liderazgo juvenil contribuyen a comunidades más preparadas.<br><br>Su rol en comunicación local y voluntariado estructurado es valioso.` },
+  { q: "¿Qué importancia tiene la reforestación en la reducción de desastres?", txt: `🌱 La reforestación estabiliza suelos, aumenta infiltración y reduce escorrentía, disminuyendo la probabilidad de huaicos y erosión. Programas con especies nativas y gestión participativa maximizan beneficios ambientales y sociales.<br><br>La reforestación es una medida preventiva de largo plazo.` },
+  { q: "¿Cómo contribuye la tecnología al monitoreo de desastres naturales?", txt: `🛰️ La tecnología (satélites, sensores, modelos numéricos y SIG) permite monitorear variables clave, generar pronósticos y difundir alertas tempranas. Plataformas digitales facilitan coordinación y logística en la respuesta.<br><br>La inversión tecnológica debe acompañarse de capacitación y accesibilidad para comunidades locales.` },
+  { q: "¿Qué lecciones nos dejan los grandes desastres naturales del Perú?", txt: `📘 Los grandes desastres subrayan la necesidad de planificación territorial, infraestructura resiliente, respuesta humanitaria eficaz y reconstrucción con cambios que reduzcan vulnerabilidad. También enfatizan la cooperación institucional y la participación comunitaria.<br><br>Aprender de eventos pasados guía políticas públicas más efectivas.` }
+];
+
+/* Prepare KB: normalized and tokenized */
+const kb = kb_raw.map(item => {
+  const norm = normalize(item.q);
+  const tokens = norm.split(/\s+/).filter(Boolean);
+  return {...item, norm, tokens};
+});
+
+/* -------------------
+   Matching algorithm (mejorada)
+   - token fuzzy overlap (prefiere coincidencia de palabras)
+   - whole-string relative distance (tie-break)
+   - admite entradas cortas (p.ej. "fenomeno 2017", "piura 2017")
+--------------------*/
+function findBestMatch(userText){
+  const inputNorm = normalize(userText);
+  if(!inputNorm) return null;
+  const inputTokens = inputNorm.split(/\s+/).filter(Boolean);
+
+  let best = null;
+
+  for(const entry of kb){
+    const baseTokens = entry.tokens;
+    let tokenMatches = 0;
+
+    // Count token matches: exact or fuzzy (token-to-token)
+    for(const bt of baseTokens){
+      if(!bt) continue;
+      // exact match
+      if(inputTokens.includes(bt)) { tokenMatches++; continue; }
+      // fuzzy compare bt to each input token
+      let matched = false;
+      for(const it of inputTokens){
+        const d = levenshtein(bt, it);
+        const th = Math.max(1, Math.round(bt.length * 0.34)); // ~34% tolerance
+        if(d <= th){ matched = true; break; }
+      }
+      if(matched) tokenMatches++;
+    }
+
+    // also check presence of numeric tokens (years) and match if both share numbers
+    const inputNumbers = inputTokens.filter(t => /^\d{3,4}$/.test(t));
+    const baseNumbers = baseTokens.filter(t => /^\d{3,4}$/.test(t));
+    let numericMatch = 0;
+    if(inputNumbers.length && baseNumbers.length){
+      for(const n of baseNumbers) if(inputNumbers.includes(n)) numericMatch++;
+    }
+
+    // whole-string relative distance (normalized)
+    const dist = levenshtein(inputNorm, entry.norm);
+    const maxLen = Math.max(inputNorm.length, entry.norm.length, 1);
+    const relDist = dist / maxLen; // 0..1
+
+    // compute composite score: lower better
+    // primary: prefer more tokenMatches and numericMatch
+    // secondary: lower relDist
+    const score = relDist - (tokenMatches * 0.13) - (numericMatch * 0.2);
+
+    // acceptance rules:
+    // - If tokenMatches >= half of base tokens -> accept
+    // - Or if relDist < 0.26 -> accept
+    // - Or if input is very short (<4 tokens) require at least 1 token match OR numeric match
+    const tokenAcceptance = tokenMatches >= Math.ceil(baseTokens.length / 2);
+    const distAcceptance = relDist <= 0.26;
+    const shortInput = inputTokens.length <= 3;
+    const shortAccept = shortInput ? (tokenMatches >= 1 || numericMatch >= 1) : false;
+
+    const accepted = tokenAcceptance || distAcceptance || shortAccept;
+
+    if(accepted){
+      if(best === null || score < best.score){
+        best = {entry, score, tokenMatches, numericMatch, relDist};
+      }
+    }
+  }
+
+  // fallback: choose globally best by adjusted score even if not strictly accepted
+  if(!best){
+    let fallback = null;
+    for(const entry of kb){
+      const dist = levenshtein(inputNorm, entry.norm);
+      const maxLen = Math.max(inputNorm.length, entry.norm.length, 1);
+      const relDist = dist / maxLen;
+      // quick token fuzzy approx
+      let tokenMatches = 0;
+      for(const bt of entry.tokens){
+        for(const it of inputNorm.split(/\s+/)){
+          if(levenshtein(bt, it) <= Math.max(1, Math.round(bt.length * 0.34))){ tokenMatches++; break; }
+        }
+      }
+      const score = relDist - (tokenMatches * 0.08);
+      if(fallback === null || score < fallback.score) fallback = {entry, score, tokenMatches, relDist};
+    }
+    return {entry: fallback.entry, fallback: true};
+  }
+
+  return {entry: best.entry, fallback: false};
+}
+
+/* UI & interaction */
+const chat = document.getElementById('chat');
+const inputEl = document.getElementById('userInput');
+
+function appendMessage(html, sender='bot'){
+  const d = document.createElement('div');
+  d.className = 'msg ' + (sender === 'user' ? 'user' : 'bot');
+  d.innerHTML = html;
+  chat.appendChild(d);
+  chat.scrollTop = chat.scrollHeight;
+}
+
+function escapeHtml(s){ return String(s).replace(/[&<>"]/g, function(t){ return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[t]; }); }
+
+function sendMessage(){
+  const text = inputEl.value.trim();
+  if(!text) return;
+  appendMessage(escapeHtml(text), 'user');
+  inputEl.value = '';
+  appendMessage('<em>⏳ Procesando pregunta…</em>', 'bot');
+
+  setTimeout(()=>{
+    // remove last typing message
+    const bots = chat.querySelectorAll('.msg.bot');
+    if(bots.length) bots[bots.length-1].remove();
+
+    const match = findBestMatch(text);
+    let response = '';
+    if(match && !match.fallback){
+      response = match.entry.txt;
+    } else if(match && match.fallback){
+      response = match.entry.txt + `<br><br><em>Nota:</em> He interpretado su consulta aun con variaciones en la escritura. Si requiere precisión adicional, indique más palabras clave o un año específico.`;
+    } else {
+      response = `<strong>Información general:</strong> El Fenómeno del Niño implica un calentamiento anómalo del Pacífico que altera patrones de lluvia y temperatura. Mantenga su mochila de emergencia preparada, siga alertas oficiales (SENAMHI, COEN, Defensa Civil) y participe en simulacros.`;
+    }
+    appendMessage(response, 'bot');
+  }, 400);
+}
+
+function quick(q){
+  inputEl.value = q;
+  sendMessage();
+}
+
+window.sendMessage = sendMessage;
+window.quick = quick;
+
+inputEl.addEventListener('focus', ()=> inputEl.select());
+
+/* Optional: expose debug (uncomment to test)
+window._debug = {kb, normalize, levenshtein, findBestMatch};
+*/
+
+</script>
+</body>
+</html>

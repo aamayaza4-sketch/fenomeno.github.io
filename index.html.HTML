@@ -1,0 +1,265 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Chatbot Informativo - Fenómeno del Niño Perú</title>
+<style>
+  body {
+    font-family: "Poppins", sans-serif;
+    background: linear-gradient(135deg, #4facfe, #00f2fe);
+    margin: 0;
+    display: flex;
+    flex-direction: column;
+    height: 100vh;
+    color: #333;
+  }
+  header {
+    background: rgba(0, 0, 0, 0.5);
+    color: #fff;
+    text-align: center;
+    padding: 20px;
+    font-size: 1.6em;
+    font-weight: bold;
+    letter-spacing: 0.5px;
+  }
+  #chatbox {
+    flex: 1;
+    padding: 20px;
+    overflow-y: auto;
+    display: flex;
+    flex-direction: column;
+    background: rgba(255,255,255,0.3);
+    backdrop-filter: blur(6px);
+  }
+  .user, .bot {
+    margin: 10px 0;
+    padding: 14px 18px;
+    border-radius: 18px;
+    max-width: 80%;
+    line-height: 1.6;
+    box-shadow: 0 3px 6px rgba(0,0,0,0.15);
+    animation: fadeIn 0.3s ease-in-out;
+  }
+  @keyframes fadeIn {
+    from { opacity: 0; transform: translateY(8px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+  .user {
+    background: #3498db;
+    color: white;
+    align-self: flex-end;
+  }
+  .bot {
+    background: #fff;
+    color: #2c3e50;
+    align-self: flex-start;
+  }
+  .bot img {
+    width: 100%;
+    border-radius: 10px;
+    margin-top: 10px;
+    box-shadow: 0 3px 8px rgba(0,0,0,0.2);
+  }
+  #input-area {
+    display: flex;
+    border-top: 1px solid #ccc;
+    background: rgba(255, 255, 255, 0.8);
+  }
+  input {
+    flex: 1;
+    padding: 15px;
+    border: none;
+    outline: none;
+    font-size: 1em;
+    background: transparent;
+  }
+  button {
+    background: #1e3799;
+    color: white;
+    border: none;
+    padding: 0 20px;
+    font-size: 1em;
+    cursor: pointer;
+    transition: background 0.3s;
+  }
+  button:hover {
+    background: #0c2461;
+  }
+</style>
+</head>
+<body>
+
+<header>🇵🇪 Chatbot del Fenómeno del Niño en el Perú 🌊</header>
+
+<div id="chatbox">
+  <div class="bot">
+    👋 ¡Hola! Soy tu asistente virtual sobre el <b>Fenómeno del Niño</b>.<br><br>
+    Puedes preguntarme cosas como:<br>
+    👉 ¿Qué es el Fenómeno del Niño?<br>
+    👉 ¿Qué pasó en Piura durante el Fenómeno del Niño?<br>
+    👉 ¿Cómo afecta a la agricultura del Perú?<br>
+    👉 ¿Cómo prevenir desastres por el Niño?<br><br>
+    ¡Escribe tu pregunta para comenzar!
+  </div>
+</div>
+
+<div id="input-area">
+  <input id="userInput" type="text" placeholder="Escribe tu pregunta aquí..." onkeypress="if(event.key==='Enter'){sendMessage()}">
+  <button onclick="sendMessage()">Enviar</button>
+</div>
+
+<script>
+const chatbox = document.getElementById('chatbox');
+const userInput = document.getElementById('userInput');
+
+const respuestas = [
+  {
+    question: "¿qué es el fenómeno del niño?",
+    answer: `🌦️ <b>El Fenómeno del Niño</b> es un evento climático natural que ocurre cuando las aguas del océano Pacífico tropical se calientan más de lo normal.
+    <br><br>En el <b>Perú</b>, este fenómeno altera los patrones de lluvia y temperatura: genera fuertes lluvias, inundaciones en la costa norte y sequías en la sierra.
+    <br><br>Organismos como el <b>SENAMHI</b> y el <b>IMARPE</b> monitorean constantemente el mar para alertar sobre su aparición.`,
+    image: "https://upload.wikimedia.org/wikipedia/commons/thumb/5/57/El_Ni%C3%B1o_-_La_Ni%C3%B1a_Schematic.jpg/800px-El_Ni%C3%B1o_-_La_Ni%C3%B1a_Schematic.jpg"
+  },
+  {
+    question: "¿qué pasó en piura durante el fenómeno del niño?",
+    answer: `💧 En <b>Piura</b>, las lluvias intensas del Fenómeno del Niño de 1983, 1998 y 2017 causaron graves inundaciones.
+    <br><br>El río Piura se desbordó, afectando miles de viviendas, escuelas y hospitales. 
+    <br><br>Actualmente se ejecutan obras de drenaje y defensas ribereñas para evitar daños similares.`,
+    image: "https://elperuano.pe/fotografia/thumbnail/2023/03/13/000198157M.jpg"
+  },
+  {
+    question: "¿qué pasó en tumbes durante el fenómeno del niño?",
+    answer: `🌊 En <b>Tumbes</b>, el Fenómeno del Niño ocasiona lluvias torrenciales y desbordes de ríos.
+    <br><br>Los distritos más afectados son Zarumilla y Corrales. 
+    <br><br>Durante el Niño Costero 2017, varias familias perdieron sus viviendas y se habilitaron refugios temporales con apoyo del gobierno.`,
+    image: "https://gestion.pe/resizer/2e0d8vQYOrpNyyqXzU3t45gnBh4=/1200x660/smart/cloudfront-us-east-1.images.arcpublishing.com/elcomercio/KC7TXXPRPVAM7EWT5M7WDB5TME.jpg"
+  },
+  {
+    question: "¿qué pasó en lambayeque durante el fenómeno del niño?",
+    answer: `🌧️ En <b>Lambayeque</b>, especialmente en <b>Chiclayo</b>, las lluvias del Fenómeno del Niño provocan aniegos, pérdidas agrícolas y daños a viviendas.
+    <br><br>El COEN y Defensa Civil implementan planes de evacuación y asistencia humanitaria.`,
+    image: "https://elcomercio.pe/resizer/xQ8Q7EPN-QW1jv1pR7NUE5oEBkc=/1200x800/smart/cloudfront-us-east-1.images.arcpublishing.com/elcomercio/SI4ZUFH45NARLCACOSV5G5RLGI.jpg"
+  },
+  {
+    question: "¿qué pasó en ancash durante el fenómeno del niño?",
+    answer: `⛰️ En <b>Áncash</b>, las intensas lluvias generadas por el Fenómeno del Niño provocan <b>huaycos</b> y deslizamientos.
+    <br><br>Regiones como Chimbote y el Callejón de Huaylas han sufrido graves daños por el colapso de quebradas.`,
+    image: "https://rpp.pe/imagenes/2023/03/13/123013_1423304.jpg"
+  },
+  {
+    question: "¿cómo prevenir desastres durante el fenómeno del niño?",
+    answer: `✅ <b>Defensa Civil</b> recomienda:
+    <ul>
+      <li>Limpiar techos, canales y desagües.</li>
+      <li>Reforzar viviendas y retirar objetos sueltos.</li>
+      <li>Tener lista una <b>mochila de emergencia</b>.</li>
+      <li>Participar en simulacros y seguir las alertas del COEN.</li>
+    </ul>`,
+    image: "https://elperuano.pe/fotografia/thumbnail/2023/02/13/000197177M.jpg"
+  },
+  {
+    question: "¿qué debe tener una mochila de emergencia?",
+    answer: `🎒 La <b>mochila de emergencia</b> debe contener:
+    <ul>
+      <li>Agua, alimentos no perecibles y botiquín.</li>
+      <li>Linterna, radio y pilas.</li>
+      <li>Documentos importantes y dinero.</li>
+      <li>Ropa ligera y mascarillas.</li>
+    </ul>`,
+    image: "https://www.gob.pe/institucion/indeci/noticias/702991-el-indeci-recuerda-el-contenido-de-la-mochila-para-emergencias"
+  },
+  {
+    question: "¿qué hacen el senamhi y el imarpe durante el fenómeno del niño?",
+    answer: `📡 El <b>SENAMHI</b> monitorea lluvias y temperaturas en todo el país, mientras que el <b>IMARPE</b> analiza la temperatura del mar.
+    <br><br>Ambos organismos emiten alertas tempranas para que las autoridades locales se preparen ante posibles desastres.`,
+    image: "https://elperuano.pe/fotografia/thumbnail/2023/07/26/000195784M.jpg"
+  },
+  {
+    question: "¿cómo afecta el fenómeno del niño a la agricultura en el perú?",
+    answer: `🌾 El Fenómeno del Niño afecta gravemente la <b>agricultura</b>:
+    <br><br>Las lluvias intensas dañan cultivos en la costa norte (arroz, maíz, plátano), mientras que la sequía en la sierra reduce la producción de papa y quinua.
+    <br><br>El Ministerio de Desarrollo Agrario impulsa seguros agrarios para reducir las pérdidas económicas.`,
+    image: "https://rpp.pe/imagenes/2023/04/01/112242_1433914.jpg"
+  },
+  {
+    question: "¿cómo afecta el fenómeno del niño a la pesca en el perú?",
+    answer: `🐟 El <b>Fenómeno del Niño</b> eleva la temperatura del mar y reduce el oxígeno, haciendo que los cardúmenes de anchoveta se alejen.
+    <br><br>Esto afecta la industria pesquera y el empleo en las regiones costeras.
+    <br><br>El <b>IMARPE</b> supervisa constantemente estos cambios.`,
+    image: "https://elperuano.pe/fotografia/thumbnail/2023/08/14/000194632M.jpg"
+  },
+  {
+    question: "¿qué diferencia hay entre el niño y la niña?",
+    answer: `🌡️ <b>El Niño</b> se produce por el calentamiento anómalo del Pacífico, mientras que <b>La Niña</b> ocurre cuando el agua se enfría más de lo normal.
+    <br><br>El Niño causa lluvias en la costa peruana; La Niña provoca sequías y frío intenso en el sur.`,
+    image: "https://upload.wikimedia.org/wikipedia/commons/3/3c/El_Ni%C3%B1o_and_La_Ni%C3%B1a.png"
+  },
+  {
+    question: "¿qué pasó durante el fenómeno del niño costero 2017?",
+    answer: `🚨 En el <b>Fenómeno del Niño Costero 2017</b>, las lluvias extremas afectaron principalmente Piura, Lambayeque y La Libertad.
+    <br><br>Hubo miles de damnificados, carreteras destruidas y pérdida de cosechas.
+    <br><br>Este evento impulsó la creación de la <b>Autoridad para la Reconstrucción con Cambios</b>.`,
+    image: "https://elperuano.pe/fotografia/thumbnail/2023/03/14/000198206M.jpg"
+  },
+  {
+    question: "¿cómo puedo mantenerme informado sobre el fenómeno del niño?",
+    answer: `📱 Puedes informarte a través de:
+    <ul>
+      <li>La web del <b>SENAMHI</b>: https://www.senamhi.gob.pe</li>
+      <li>Alertas del <b>COEN</b> y <b>Defensa Civil</b></li>
+      <li>Medios oficiales y radios locales.</li>
+    </ul>`,
+    image: "https://elperuano.pe/fotografia/thumbnail/2023/02/23/000195177M.jpg"
+  },
+  {
+    question: "gracias",
+    answer: "😊 ¡De nada! Recuerda siempre estar informado y preparado frente al Fenómeno del Niño. 🇵🇪",
+    image: "https://upload.wikimedia.org/wikipedia/commons/9/9e/Flag_of_Peru.svg"
+  }
+];
+
+function sendMessage() {
+  const text = userInput.value.trim();
+  if (text === "") return;
+
+  addMessage(text, "user");
+  userInput.value = "";
+
+  setTimeout(() => {
+    const respuesta = getRespuesta(text.toLowerCase());
+    addMessage(respuesta.text, "bot", respuesta.image);
+  }, 600);
+}
+
+function addMessage(text, sender, image = null) {
+  const msg = document.createElement("div");
+  msg.classList.add(sender);
+  msg.innerHTML = text;
+
+  if (image) {
+    const img = document.createElement("img");
+    img.src = image;
+    img.alt = "Imagen relacionada";
+    msg.appendChild(img);
+  }
+
+  chatbox.appendChild(msg);
+  chatbox.scrollTop = chatbox.scrollHeight;
+}
+
+function getRespuesta(input) {
+  for (const item of respuestas) {
+    if (input.includes(item.question.replace("¿","").replace("?",""))) {
+      return { text: item.answer, image: item.image || null };
+    }
+  }
+  return {
+    text: "🤔 No tengo información exacta sobre eso. Pero puedo explicarte sobre las regiones del Perú afectadas por el Fenómeno del Niño y cómo prevenir desastres.",
+    image: "https://elperuano.pe/fotografia/thumbnail/2023/03/13/000198157M.jpg"
+  };
+}
+</script>
+
+</body>
+</html>
